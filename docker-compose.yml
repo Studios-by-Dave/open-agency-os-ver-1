@@ -105,6 +105,10 @@ services:
     image: caddy:2-alpine
     profiles: ["core"]
     restart: unless-stopped
+    environment:
+      # Pass domain + ACME email through to Caddy's {$DOMAIN}/{$CADDY_EMAIL} placeholders
+      DOMAIN: ${DOMAIN:-localhost}
+      CADDY_EMAIL: ${CADDY_EMAIL:-ops@example.com}
     ports:
       - "80:80"
       - "443:443"
